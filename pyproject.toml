@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ongakuforyou"
+version = "0.1.0"
+description = "Audio-to-playable-guitar-tab & layered DAW MIDI engineering toolkit"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+# 核心数值与音乐格式扩展
+guitar = [
+    "numpy>=1.26",
+    "pyguitarpro>=0.9.3",
+]
+# 完整音频 AI 推理前端（建议在 Python 3.12 + CUDA 12.8 / MPS 环境安装）
+audio = [
+    "numpy>=1.26",
+    "scipy>=1.12",
+    "librosa>=0.10.2",
+    "pretty_midi>=0.2.10",
+    "audio-separator>=0.28.0",
+]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+ongaku = "ongakuforyou.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
