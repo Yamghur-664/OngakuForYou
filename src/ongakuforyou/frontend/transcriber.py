@@ -30,11 +30,13 @@ class MultiTrackTranscriber:
         bpm = self._estimate_bpm(stems.mix)
         ir = MusicIR(meta=SongMeta(title=song_title, bpm=bpm))
 
+        active = stems.active_stems()
         role_map = [
-            ("melody", "Lead Vocal / Melody", stems.vocals, 53),
-            ("rhythm_guitar", "Guitar Raw", stems.guitar, 30),
-            ("bass", "Bass Raw", stems.bass, 34),
-            ("harmony", "Other Harmony", stems.other, 48),
+            ("melody", "Lead Vocal / Melody", active.get("vocals"), 53),
+            ("rhythm_guitar", "Guitar Raw", active.get("guitar"), 30),
+            ("harmony", "Piano / Keys Raw", active.get("piano"), 0),
+            ("bass", "Bass Raw", active.get("bass"), 34),
+            ("harmony", "Other Harmony", active.get("other"), 48),
         ]
 
         for role, name, stem_path, gm_prog in role_map:

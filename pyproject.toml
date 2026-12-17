@@ -8,7 +8,12 @@ version = "0.1.0"
 description = "Audio-to-playable-guitar-tab & layered DAW MIDI engineering toolkit"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "audio-separator>=0.49.1",
+    "numpy>=2.4.6",
+    "onnxruntime>=1.32.0",
+    "torch>=2.15.0",
+]
 
 [project.optional-dependencies]
 # 核心数值与音乐格式扩展
@@ -20,8 +25,11 @@ guitar = [
 audio = [
     "numpy>=1.26",
     "scipy>=1.12",
+    "soundfile>=0.12",
+    "audioread>=3.0",
     "librosa>=0.10.2",
     "pretty_midi>=0.2.10",
+    "onnxruntime>=1.17",
     "audio-separator>=0.28.0",
 ]
 dev = [
